@@ -1,6 +1,6 @@
 {
-  "name": "藍圖生長建築海報",
-  "short_name": "藍圖海報",
+  "name": "建築藍圖海報",
+  "short_name": "建築藍圖海報",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
