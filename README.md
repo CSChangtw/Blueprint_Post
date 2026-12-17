@@ -9,4 +9,6 @@
 | create-blueprint-growth-poster.zip | Gemini 技能套件（以 Nano Banana 3 出圖），上傳時不可改檔名 |
 | blueprint_growth_poster_chatgpt.zip | ChatGPT 專案套件（以 ChatGPT Images 出圖） |
 
+網頁版：https://cschangtw.github.io/Blueprint_Post/ （index.html；圖標 icon-192.png、icon-512.png、favicon-32.png、apple-touch-icon.png 由成圖範例 poster_sample.jpg 裁切）
+
 安裝步驟請見 install_manual.html。

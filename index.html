@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>藍圖生長建築海報｜AI土建工程應用</title>
+<meta name="description" content="輸入建築名稱、網址、照片或平立面圖，產生建築從藍圖長出、施工中的超寫實微縮模型海報。Claude、Gemini、ChatGPT 三平台技能套件。">
+<meta name="theme-color" content="#1f3fbf">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="藍圖生長建築海報">
+<meta property="og:image" content="icon-512.png">
+<style>
+:root{--blue:#1f3fbf;--red:#e2471b;--brown:#8b4513;--purple:#7b2cbf;--green:#1e4d3a;--ink:#1f2933;--line:#d7dde6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:#f6f7f9;line-height:1.75;overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;height:52px;padding:0 18px;background:#fff;border-bottom:2px solid var(--blue)}
+header .sig{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--green);letter-spacing:.06em;white-space:nowrap}
+header .sig img{width:30px;height:30px}
+header .ver{color:var(--blue);font-weight:700;font-size:.92em;white-space:nowrap}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.hero{display:grid;grid-template-columns:1fr 360px;gap:36px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px}
+.hero .logo{width:120px;height:120px;filter:drop-shadow(0 4px 10px rgba(31,63,191,.25))}
+h1{color:var(--green);font-size:2.6em;line-height:1.25;margin:14px 0 6px;font-weight:900}
+.lead{font-size:1.08em;margin:0 0 18px}
+strong.term{color:var(--blue)}
+strong.key{color:var(--red)}
+code{color:var(--purple);background:#f5efff;padding:1px 5px;border-radius:4px;font-family:Consolas,Menlo,monospace;font-size:.92em}
+a{color:var(--brown);text-underline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-block;padding:11px 18px;border-radius:24px;text-decoration:none;font-weight:700;border:2px solid var(--blue)}
+.btn.main{background:var(--blue);color:#fff}
+.btn.sub{background:#fff;color:var(--blue)}
+.poster{margin:0}
+.poster img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;cursor:zoom-in}
+.poster figcaption{font-size:.85em;color:#4b5563;margin-top:6px;text-align:center}
+h2{color:var(--blue);border-bottom:2px solid var(--blue);padding-bottom:6px;margin:44px 0 16px;font-size:1.45em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;border-top:5px solid var(--blue);display:flex;flex-direction:column}
+.card h3{margin:0 0 6px;font-size:1.15em}
+.card p{margin:0 0 12px;flex:1}
+.card .dl{font-weight:700}
+.card .size{color:#6b7280;font-size:.88em}
+ol.steps{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 18px 42px;margin:0}
+ol.steps li{margin:4px 0}
+.note{background:#fff4ef;border:1px solid #f3b9a6;border-radius:10px;padding:14px 16px;margin-top:16px}
+footer{text-align:center;color:#6b7280;font-size:.88em;padding:26px 16px 40px}
+#lb{display:none;position:fixed;inset:0;background:rgba(15,23,42,.9);z-index:50;align-items:center;justify-content:center;padding:14px}
+#lb img{max-width:100%;max-height:100%;border-radius:8px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding:24px 18px}.poster{max-width:420px;margin:0 auto}.grid{grid-template-columns:1fr}h1{font-size:2.1em}}
+@media (max-width:480px){main{padding:18px 12px 50px}header{padding:0 12px}header .sig{font-size:.92em}.hero .logo{width:92px;height:92px}}
+</style>
+</head>
+<body>
+<header><span class="sig"><img src="favicon-32.png" alt="">AI土建工程應用</span><span class="ver">技能 v1.2.0</span></header>
+<main>
+<section class="hero">
+ <div>
+  <img class="logo" src="icon-192.png" alt="藍圖生長建築海報圖標">
+  <h1>藍圖生長建築海報</h1>
+  <p class="lead">給一棟建築，產出一張<strong class="key">從藍圖長出來、正在施工的微縮模型海報</strong>。建築名稱、網址、照片或平立面圖都可以當輸入，施工元素依<strong class="term">結構類型</strong>挑選，鋼桁架塔不會出現混凝土核心筒。</p>
+  <p>同一套技能有三個平台版本：<strong class="term">Claude</strong>、<strong class="term">Gemini</strong>（以 <strong class="term">Nano Banana 3</strong> 出圖）、<strong class="term">ChatGPT</strong>（以 <strong class="term">ChatGPT Images</strong> 出圖）。</p>
+  <div class="btns">
+   <a class="btn main" href="install_manual.html">安裝與操作手冊</a>
+   <a class="btn sub" href="#download">下載套件</a>
+  </div>
+ </div>
+ <figure class="poster">
+  <img id="sample" src="poster_sample.jpg" alt="成圖範例：六角模組建築從藍圖長出的施工中微縮模型" width="900" height="1594">
+  <figcaption>成圖範例（9:16）。圖上文字由 AI 生成，可能有錯字。</figcaption>
+ </figure>
+</section>
+
+<h2 id="download">下載套件</h2>
+<div class="grid">
+ <div class="card"><h3>Claude</h3><p>技能套件，在 Skills 管理頁上傳。需開啟程式執行功能。</p><a class="dl" href="create-blueprint-growth-poster.skill" download>create-blueprint-growth-poster.skill</a><span class="size">17.9 KB</span></div>
+ <div class="card"><h3>Gemini</h3><p>電腦版網頁「設定 → Skills → 上傳」。<strong class="key">不要改檔名</strong>，檔名要和技能名稱一致。</p><a class="dl" href="create-blueprint-growth-poster.zip" download>create-blueprint-growth-poster.zip</a><span class="size">18.2 KB</span></div>
+ <div class="card"><h3>ChatGPT</h3><p>解壓後，00 檔貼進專案指示欄，01～04 上傳為專案檔案。</p><a class="dl" href="blueprint_growth_poster_chatgpt.zip" download>blueprint_growth_poster_chatgpt.zip</a><span class="size">71.9 KB</span></div>
+</div>
+
+<h2>三步開始</h2>
+<ol class="steps">
+ <li>依<a href="install_manual.html">手冊</a>第 4～6 章裝好你用的平台。</li>
+ <li>開新對話，輸入建築名稱加上「藍圖長出來的施工中海報」，例如 <code>台北101藍圖長出來的施工中海報</code>。</li>
+ <li>看回覆裡的【待核對】，確認建築名稱與數值；不滿意就直接說哪裡不對，例如「工人太大」。</li>
+</ol>
+<div class="note"><strong class="key">注意：</strong>畫面裡的構造、尺寸、樓層都只是視覺效果，不能當作設計或施工依據。標題欄的高度、年份放上海報前請自行核對。</div>
+</main>
+<footer>AI土建工程應用｜藍圖生長建築海報 v1.2.0｜手冊 TD-BGP-001 版次 1.0<br>做法參考〈藍圖可視化 AI 提示詞，讓世界地標從施工圖落地成型〉（AI日常研究圈，2026-11-04）</footer>
+<div id="lb"><img alt="放大檢視"></div>
+<script>
+(function(){var lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.getElementById('sample').addEventListener('click',function(){li.src=this.src;lb.style.display='flex'});
+lb.addEventListener('click',function(){lb.style.display='none'});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.style.display='none'});})();
+</script>
+</body>
+</html>
